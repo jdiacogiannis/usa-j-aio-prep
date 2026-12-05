@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USA-J-AIO Prep Quest</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%230c6e6a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='32' font-family='Georgia' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem("jaio.prep.v1") || "{}");
+      if (saved.settings && saved.settings.theme) document.documentElement.dataset.theme = saved.settings.theme;
+    } catch (err) {}
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal" hidden></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="data/bank.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/select.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

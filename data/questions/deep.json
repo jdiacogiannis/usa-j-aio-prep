@@ -1,0 +1,709 @@
+[
+  {
+    "id": "deep-01",
+    "module": "deep",
+    "difficulty": "bronze",
+    "tags": [
+      "perceptron"
+    ],
+    "stem": "A perceptron uses weights [2, −1], bias −1, and the step rule: output 1 only if the weighted sum is greater than 0. The input is [1, 1]. What is the output?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "−1"
+    ],
+    "answer": 0,
+    "explanations": [
+      "The sum is 2·1 + (−1)·1 + (−1) = 0. The rule fires only when the sum is greater than 0, so a tie at 0 stays off and the output is 0.",
+      "1 would require a strictly positive sum. This sum is exactly 0.",
+      "2 is the first weight, not the step output. The step throws the size away.",
+      "−1 is part of the arithmetic before the step. The step does not output negative numbers."
+    ]
+  },
+  {
+    "id": "deep-02",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "perceptron"
+    ],
+    "stem": "The same perceptron gets input [2, 1]. Weights [2, −1], bias −1, step rule with a strict greater-than-0 test. What is the output?",
+    "choices": [
+      "1",
+      "0",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanations": [
+      "The sum is 2·2 + (−1)·1 + (−1) = 4 − 1 − 1 = 2, which is greater than 0, so the step outputs 1.",
+      "0 would be the output of a non-positive sum. This sum is positive.",
+      "2 is the pre-step sum. The perceptron output is the step, not the sum.",
+      "4 is 2·2, before the other terms. The bias and the second feature still count."
+    ]
+  },
+  {
+    "id": "deep-03",
+    "module": "deep",
+    "difficulty": "bronze",
+    "tags": [
+      "mlp"
+    ],
+    "stem": "One hidden unit computes ReLU(2x − 4), another computes ReLU(−x + 1), and the output is 4·h1 + 5·h2. For x = 3, what is the output?",
+    "choices": [
+      "8",
+      "10",
+      "2",
+      "−2"
+    ],
+    "answer": 0,
+    "explanations": [
+      "h1 = ReLU(6 − 4) = ReLU(2) = 2. h2 = ReLU(−3 + 1) = ReLU(−2) = 0. Output = 4·2 + 5·0 = 8.",
+      "10 would be 4·2 + 5·something if the negative unit stayed at −2 or at 0.4. ReLU turns −2 into 0, and 5·0 adds nothing. 4·2.5 is not this network.",
+      "2 is h1, the first hidden value, not the final weighted sum.",
+      "−2 is the pre-ReLU value of the second unit. ReLU replaces it with 0, and it is not the output."
+    ]
+  },
+  {
+    "id": "deep-04",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "mlp"
+    ],
+    "stem": "Why does a stack of layers with no activation, each a weighted sum plus a bias, fail to add any new kind of function?",
+    "choices": [
+      "A weighted sum of weighted sums is still one weighted sum. The whole stack collapses to a single linear layer.",
+      "Removing activations forces every weight to 0.",
+      "The stack becomes a convolution, which is nonlinear.",
+      "Bias terms square the input, so the stack is quadratic."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Composition of affine maps is affine. You can multiply the weight matrices together and merge the biases. Depth without a nonlinearity does not enlarge the set of functions you can represent.",
+      "Nothing in the algebra sets the weights to 0. They can be large and the function is still linear.",
+      "A convolution is still a linear combination of pixels until an activation or another nonlinearity is applied. Dropping activations does not create one.",
+      "A bias is added. It is not multiplied by the input, and it is not a square."
+    ]
+  },
+  {
+    "id": "deep-05",
+    "module": "deep",
+    "difficulty": "bronze",
+    "tags": [
+      "activations"
+    ],
+    "stem": "What does ReLU do to −3 and to 4?",
+    "choices": [
+      "0 and 4",
+      "−3 and 4",
+      "3 and 4",
+      "0 and 0"
+    ],
+    "answer": 0,
+    "explanations": [
+      "ReLU keeps positive numbers and replaces negative numbers with 0. −3 becomes 0 and 4 stays 4.",
+      "That pair is the identity. ReLU is not the identity on negatives.",
+      "ReLU does not flip the sign of a negative input. It zeros it.",
+      "4 is positive, so it is kept. Only the negative input becomes 0."
+    ]
+  },
+  {
+    "id": "deep-06",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "activations"
+    ],
+    "stem": "A unit uses a sigmoid, and its weighted sum is 20. The local slope of the sigmoid is nearly flat out there. Why can that slow learning?",
+    "choices": [
+      "Backprop multiplies by that tiny slope, so almost no blame reaches earlier weights from this unit.",
+      "A flat slope makes the learning rate negative.",
+      "The sigmoid output is 0 at large positive sums, so the unit is off.",
+      "Flat slopes set the loss to 0 automatically."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The chain rule scales the upstream gradient by the local derivative. If that derivative is nearly 0, this unit passes almost no update backward, even if the final answer is imperfect.",
+      "The learning rate is chosen separately. A flat activation does not negate it.",
+      "A sigmoid of a large positive number is near 1, not 0. The output is saturated on the high side.",
+      "A flat slope does not mean the prediction is correct. The loss can still be large while the gradient is tiny."
+    ]
+  },
+  {
+    "id": "deep-07",
+    "module": "deep",
+    "difficulty": "gold",
+    "tags": [
+      "backprop"
+    ],
+    "stem": "In one sentence, what is backpropagation doing with the loss?",
+    "choices": [
+      "It uses the chain rule to give each earlier weight a share of the blame for the final loss, so gradient descent knows which way to step.",
+      "It searches every possible weight with a fresh random guess and keeps the lowest loss.",
+      "It sets the loss to the population variance of the inputs.",
+      "It removes the last layer so the network has no output."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The loss is a number at the output. The chain rule turns that number into a slope for every weight that helped produce it. Gradient descent then steps opposite those slopes.",
+      "Trying every weight is not what backprop does. It computes slopes for the current weights.",
+      "Variance of the inputs is an unsupervised summary. It is not the backward pass of a loss.",
+      "The last layer stays. Backprop needs the path from the loss through that layer."
+    ]
+  },
+  {
+    "id": "deep-08",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "backprop"
+    ],
+    "stem": "A ReLU unit received a negative sum on this example, so its output is 0 and its local slope is 0. What reaches the weights that fed that unit, from this example?",
+    "choices": [
+      "No blame. A local slope of 0 blocks the chain rule on this example.",
+      "The full loss, unchanged, because ReLU is shallow.",
+      "A slope of 1, because ReLU's slope is always 1.",
+      "The bias only. Weights are updated from a different algorithm."
+    ],
+    "answer": 0,
+    "explanations": [
+      "On the negative side ReLU is flat. Multiplying by that slope yields 0, so this example does not move those incoming weights. Other examples, where the unit is on, still can.",
+      "The chain rule does not skip a factor. A zero factor zeros the product.",
+      "The slope is 1 only on the positive side. On the negative side it is 0.",
+      "Bias and weights are both parameters on the incoming sum. A blocked chain blocks both from this example."
+    ]
+  },
+  {
+    "id": "deep-09",
+    "module": "deep",
+    "difficulty": "bronze",
+    "tags": [
+      "cnn"
+    ],
+    "stem": "A 28×28 image goes through a 5×5 convolution, stride 1, padding 0. What is the spatial size of the output?",
+    "choices": [
+      "24×24",
+      "28×28",
+      "23×23",
+      "32×32"
+    ],
+    "answer": 0,
+    "explanations": [
+      "One side is (28 + 0 − 5) / 1 + 1 = 24. Both sides match, so the map is 24×24.",
+      "28×28 would need padding that replaces the pixels the kernel overhangs. Padding here is 0, so the map shrinks.",
+      "23 would be right if the formula forgot the final + 1. The count of positions is (28 − 5) + 1, not 28 − 5.",
+      "32 is larger than the input. A kernel with no padding cannot grow the map."
+    ]
+  },
+  {
+    "id": "deep-10",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "cnn"
+    ],
+    "stem": "The 24×24 map from the previous convolution goes through a 2×2 max pool with stride 2. What is the size now?",
+    "choices": [
+      "12×12",
+      "24×24",
+      "22×22",
+      "6×6"
+    ],
+    "answer": 0,
+    "explanations": [
+      "A 2×2 window jumping by 2 covers the side exactly once per two pixels. (24 − 2) / 2 + 1 = 12. The map is 12×12.",
+      "Pooling with stride 2 does not keep the size. Stride 1 might, and this stride is 2.",
+      "22 would be a 3×3 convolution with no padding, not a 2×2 pool of stride 2.",
+      "6 would require another halving. One stride-2 pool halves 24 to 12, not to 6."
+    ]
+  },
+  {
+    "id": "deep-11",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "cnn"
+    ],
+    "stem": "Input side 8, kernel side 3, padding 1, stride 1. What is the output side?",
+    "choices": [
+      "8",
+      "6",
+      "10",
+      "3"
+    ],
+    "answer": 0,
+    "explanations": [
+      "(8 + 2·1 − 3) / 1 + 1 = (8 + 2 − 3) + 1 = 8. This padding keeps the side length. It is the usual 'same' padding for a 3×3 kernel.",
+      "6 is the no-padding result, (8 − 3) + 1. The padding puts back the border the formula would otherwise lose.",
+      "10 would add the padding without subtracting the kernel. Both terms are in the formula.",
+      "3 is the kernel size, not the number of positions the kernel can sit in."
+    ]
+  },
+  {
+    "id": "deep-12",
+    "module": "deep",
+    "difficulty": "gold",
+    "tags": [
+      "cnn"
+    ],
+    "stem": "A convolution uses one 3×3 kernel on a grayscale image. Which statement is true?",
+    "choices": [
+      "The same 9 weights are reused at every position. An edge detector does not learn a separate copy for each pixel.",
+      "Each pixel gets its own 9 weights, unrelated to the other pixels.",
+      "The kernel is applied once, at the center pixel only.",
+      "Padding changes the kernel's weights."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Sharing the kernel is the point. The computation at each window is a dot product with those same weights, which is why a learned edge can fire anywhere.",
+      "A separate copy per pixel would be a fully connected layer on the pixels, not a convolution. It would also be far more weights.",
+      "The kernel slides. One application would not produce a map.",
+      "Padding changes the input border the kernel sees. It does not rewrite the nine learned numbers."
+    ]
+  },
+  {
+    "id": "deep-13",
+    "module": "deep",
+    "difficulty": "bronze",
+    "tags": [
+      "cnn"
+    ],
+    "stem": "Max pooling over a 2×2 window containing 1, 4, 2, and 0 returns what?",
+    "choices": [
+      "4",
+      "1.75",
+      "0",
+      "7"
+    ],
+    "answer": 0,
+    "explanations": [
+      "Max pooling keeps the largest response in the window. The largest of 1, 4, 2, and 0 is 4.",
+      "1.75 is the average. Average pooling would return that. Max pooling does not.",
+      "0 is the smallest. Min pooling is a different operation.",
+      "7 is the sum. The pool does not add the window."
+    ]
+  },
+  {
+    "id": "deep-14",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "rnn"
+    ],
+    "stem": "A recurrent net reads a sentence one token at a time and keeps a hidden state. A fact stated in the first token is missing from the final state. What is a fitting explanation?",
+    "choices": [
+      "The hidden state is a fixed-size summary. Later tokens can overwrite an early fact.",
+      "Recurrent nets are required to delete the first token.",
+      "Hidden states store every token verbatim, so this cannot happen.",
+      "The loss forbids remembering anything before the last token."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The state has a limited number of units. Each step mixes the new token into that same vector. An early detail can be squeezed out. That is the long-range weakness people contrast with attention.",
+      "Nothing in the definition deletes token 1 on purpose. Overwriting is a capacity problem, not a required rule.",
+      "Verbatim storage of every token would be a growing tape, not a fixed hidden vector. RNNs do not do that.",
+      "The loss depends on the task. Next-token training can reward remembering. The architecture may still fail to keep the bit."
+    ]
+  },
+  {
+    "id": "deep-15",
+    "module": "deep",
+    "difficulty": "gold",
+    "tags": [
+      "rnn",
+      "transformers"
+    ],
+    "stem": "Which comparison of an RNN and a transformer is accurate?",
+    "choices": [
+      "During training, a transformer can score relationships across the window in parallel. An RNN's later step waits on the earlier hidden state. Generating text is still one token at a time for a transformer.",
+      "An RNN reads the whole sentence in parallel, and a transformer must wait for step 10 before step 9.",
+      "A transformer has no way for an early token to affect a late one.",
+      "Generating with a transformer computes every future token in parallel, with no dependence on what was just sampled."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The RNN recurrence is a chain. Transformer self-attention, with a causal mask in training, can be computed across positions together. At generation time the next token depends on the tokens already chosen, so you still loop.",
+      "This swaps them. The waiting chain is the RNN. The transformer is the one that can train across positions together.",
+      "Attention is exactly a path from early tokens to late ones, which is why it was introduced as an alternative to a fading hidden state.",
+      "The token you just sampled becomes part of the input for the next step. Later tokens are not fixed in advance."
+    ]
+  },
+  {
+    "id": "deep-16",
+    "module": "deep",
+    "difficulty": "bronze",
+    "tags": [
+      "attention"
+    ],
+    "stem": "Softmax is applied to the scores 0, 0. What are the attention weights?",
+    "choices": [
+      "1/2 and 1/2",
+      "0 and 0",
+      "1 and 0",
+      "0 and 1"
+    ],
+    "answer": 0,
+    "explanations": [
+      "Equal scores become equal weights, and softmax forces them to sum to 1. Each weight is 1/2.",
+      "Softmax never returns all zeros. The exponentials are positive and are normalized.",
+      "A weight of 1 and 0 would require the first score to dominate. The scores are equal.",
+      "Nothing in the scores prefers the second position. The weights match."
+    ]
+  },
+  {
+    "id": "deep-17",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "attention"
+    ],
+    "stem": "Scores are 2, 2, and 2. What is each attention weight after softmax?",
+    "choices": [
+      "1/3",
+      "1/2",
+      "2/7",
+      "1"
+    ],
+    "answer": 0,
+    "explanations": [
+      "Adding a constant to every score does not change softmax. Subtract 2 and the scores are 0, 0, 0. The three exponentials match, so each weight is 1/3.",
+      "1/2 would be the answer for two equal scores. There are three positions.",
+      "2/7 does not come from equal exponentials. Nothing here makes the weights unequal.",
+      "1 would put all the mass on one position and leave the others at 0. Equal scores do not do that."
+    ]
+  },
+  {
+    "id": "deep-18",
+    "module": "deep",
+    "difficulty": "gold",
+    "tags": [
+      "attention"
+    ],
+    "stem": "You divide every attention score by a large number before the softmax. What happens to the weights?",
+    "choices": [
+      "They move closer to uniform. The biggest score loses some of its advantage.",
+      "They become a one-hot vector on the largest score.",
+      "They sum to the large number instead of summing to 1.",
+      "Softmax is undefined after division."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Dividing by a large temperature shrinks the gaps between scores. Exponentials of small numbers are closer together, so the weights flatten toward 1/n. This is the high-temperature direction.",
+      "A one-hot spike is what you get by multiplying the scores by a large number, or dividing by a tiny temperature, not by flattening them.",
+      "Softmax always normalizes to 1. The divisor changes the shape, not the fact that the weights sum to 1.",
+      "Division by a positive constant leaves ordinary numbers. Softmax is defined on them."
+    ]
+  },
+  {
+    "id": "deep-19",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "attention"
+    ],
+    "stem": "In one attention head, what are the query, the key, and the value for?",
+    "choices": [
+      "The query is compared with the keys to make scores. The values are what get mixed using the softmax weights.",
+      "The query is the loss, the key is the learning rate, and the value is the accuracy.",
+      "All three are required to be the same vector, so the names are decorative.",
+      "The value is ignored. Only the keys are added together with equal weight."
+    ],
+    "answer": 0,
+    "explanations": [
+      "That is the mechanism: score from query and key, turn scores into weights, output a weighted sum of values. The three roles can be different linear maps of the tokens.",
+      "Loss, learning rate, and accuracy are training measurements. They are not the three attention tensors.",
+      "The maps that build query, key, and value are allowed to differ. Sharing them exactly would be a special case, not the definition.",
+      "The values are the content that is mixed. Throwing them away would leave you with weights and nothing to weight."
+    ]
+  },
+  {
+    "id": "deep-20",
+    "module": "deep",
+    "difficulty": "bronze",
+    "tags": [
+      "tokens"
+    ],
+    "stem": "Which statement about tokens is true?",
+    "choices": [
+      "A token is often a piece of a word, so one word can be several tokens and the model sees ids.",
+      "A token is always exactly one English word.",
+      "A token is the loss of the previous sentence.",
+      "Embeddings are the class labels of the tokens."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Subword tokenizers split rare or long words and keep common chunks whole. The network receives ids, then looks up a vector for each id.",
+      "Word-level tokens exist as a design, but the usual modern setup is subwords. 'Always one word' is false.",
+      "The loss is a training number, not a piece of the input text.",
+      "An embedding is a vector for an id. It is not itself a class label."
+    ]
+  },
+  {
+    "id": "deep-21",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "embeddings"
+    ],
+    "stem": "Two sentences have similar meanings and their embedding vectors have a large dot product. A third sentence is unrelated and its dot product with the first is near 0. What is a careful reading?",
+    "choices": [
+      "On this embedding, the similar pair landed nearer than the unrelated one. That is what a useful embedding often does. It is not a proof about every model.",
+      "A large dot product proves the sentences are the same string.",
+      "A dot product near 0 proves the third sentence is grammatically illegal.",
+      "Embeddings cannot be compared with a dot product."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The numbers match the hope for an embedding: related texts point in similar directions. A different, poorly trained embedding could fail this test. One success is evidence about this space, not a law.",
+      "Different sentences can share a direction. A large dot product is not an equality test, and length also affects the raw dot product.",
+      "Geometry near 0 means 'not aligned in this space,' not 'ungrammatical.' Grammar was not the measurement.",
+      "A dot product is a standard way to compare embedding vectors. Cosine is the length-normalized cousin."
+    ]
+  },
+  {
+    "id": "deep-22",
+    "module": "deep",
+    "difficulty": "bronze",
+    "tags": [
+      "llm"
+    ],
+    "stem": "What is the basic training task of a standard large language model?",
+    "choices": [
+      "Predict the next token.",
+      "Cluster the documents with k-means and stop.",
+      "Return the principal component of the user's question.",
+      "Minimize the population variance of the embedding table only, with no token target."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The model sees a prefix and is trained so the next token's id is likely under its distribution. Longer behavior is that objective repeated.",
+      "k-means is an unsupervised clustering method. It is not the language-model loss.",
+      "A principal component is a variance direction. It is not a next-token distribution.",
+      "The embedding table is learned because it helps predict tokens. Variance of that table is not the target the loss names."
+    ]
+  },
+  {
+    "id": "deep-23",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "llm"
+    ],
+    "stem": "You lower the temperature toward 0. What happens to the next-token draw?",
+    "choices": [
+      "It becomes nearly greedy: the top token is almost always chosen.",
+      "It becomes uniform over the whole vocabulary.",
+      "Temperature does not change sampling. It only changes the embedding size.",
+      "The model starts picking the least likely token."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Temperature divides the scores before softmax. Toward 0, the largest score dominates and the distribution spikes. Sampling then returns that top token.",
+      "Uniform draws are the high-temperature end, where scores are flattened, not the low-temperature end.",
+      "Temperature is a sampling knob on the scores. It does not resize the embedding dimension.",
+      "The least likely token becomes even less likely as temperature falls. The top token wins."
+    ]
+  },
+  {
+    "id": "deep-24",
+    "module": "deep",
+    "difficulty": "gold",
+    "tags": [
+      "llm"
+    ],
+    "stem": "A model writes a confident, specific citation that does not exist. Which account fits the training objective?",
+    "choices": [
+      "The objective rewards plausible next tokens, not a lookup in a library. Fluent and false can both score well.",
+      "Temperature 0 forbids any string that is not a real citation.",
+      "Cross-entropy is zero only for false statements, so the model prefers them.",
+      "A context window checks every citation against the web before the token is emitted."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Nothing in next-token training requires the citation to resolve. The model continues a pattern that looks like a citation. Confidence is just more style. That failure mode is hallucination.",
+      "Temperature 0 picks the mode of the distribution. If the mode is a fake citation, you get the fake citation, deterministically.",
+      "Cross-entropy is lower when the predicted distribution matches the training continuation. It is not a truth score that is zero on falsehoods.",
+      "A context window is the text the model can read. It is not an automatic web check unless a separate tool is attached."
+    ]
+  },
+  {
+    "id": "deep-25",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "llm"
+    ],
+    "stem": "A prompt is longer than the context window. The instruction was at the very beginning, and the end of the prompt is what remains inside the window. What can the model use?",
+    "choices": [
+      "Only the tokens still inside the window. The opening instruction is not an input anymore.",
+      "Every token ever typed to this model, including ones from other users.",
+      "The opening instruction, because transformers store an infinite prefix for free.",
+      "The mean of all dropped tokens, appended as an extra key."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The window is a hard limit on how many tokens are read. Tokens that fell off the front are not attended to. Important text has to fit, or be repeated where the model can see it.",
+      "The model does not receive other users' prompts as a hidden input. The window is this call's tokens.",
+      "Attention is over the provided window, not over an infinite tape. Length costs memory and compute, which is why the limit exists.",
+      "Dropped tokens are dropped. The architecture in the question does not replace them with their mean."
+    ]
+  },
+  {
+    "id": "deep-26",
+    "module": "deep",
+    "difficulty": "bronze",
+    "tags": [
+      "generative"
+    ],
+    "stem": "In a GAN, what is the generator trained to do?",
+    "choices": [
+      "Produce samples that the discriminator labels as real.",
+      "Predict the noise that a trainer added to a photo.",
+      "Encode an input as a mean and a variance and reconstruct it.",
+      "Minimize inertia of k clusters."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The generator's opponent is the discriminator. Its success is fooling that opponent. That contest is the GAN.",
+      "Predicting added noise is the usual diffusion training target.",
+      "A mean and a variance in a latent code, plus a reconstruction, is the variational autoencoder.",
+      "Inertia is a k-means summary. It is not the GAN objective."
+    ]
+  },
+  {
+    "id": "deep-27",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "generative"
+    ],
+    "stem": "A GAN's samples all look almost the same, and the discriminator is often fooled by that one kind of image. What is the name of this failure?",
+    "choices": [
+      "Mode collapse. The generator found a few fakes that work and stopped covering the variety of real data.",
+      "Underfitting of a linear regression.",
+      "A perfect calibration of temperature.",
+      "Cross-validation leakage."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Mode collapse is the loss of diversity. A narrow set of fakes can win the game against the discriminator while the rest of the real distribution is ignored.",
+      "Linear regression is a different model. The symptom here is a generator with no variety.",
+      "Temperature is a sampling knob for softmax scores. It is not the name of a GAN diversity failure.",
+      "Leakage is about evaluation data being used to choose a model. It does not describe a generator stuck on one image."
+    ]
+  },
+  {
+    "id": "deep-28",
+    "module": "deep",
+    "difficulty": "gold",
+    "tags": [
+      "generative"
+    ],
+    "stem": "During diffusion training, the program adds a noise pattern it just sampled and asks the network to predict that pattern. Why is a training target available without a person labeling the noise?",
+    "choices": [
+      "The program created the noise, so it knows the pattern it added.",
+      "The clean photo's class label is the noise target.",
+      "Every pixel's target is 0, because noise has mean 0.",
+      "The network's first guess is copied in as the target."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The corruption is synthetic. The sampler that produced it can hand that same tensor over as the answer key. No human has to draw the noise.",
+      "A class label such as 'cat' is not a pixel pattern of noise. Diffusion's noise target is the pattern that was added.",
+      "A particular sampled pattern is not the zero image, even if noise averages toward 0 over many draws. The target is the sample, not its expectation.",
+      "Using the network's own guess as the target would teach it nothing. The target comes from the noise sampler."
+    ]
+  },
+  {
+    "id": "deep-29",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "generative"
+    ],
+    "stem": "How is a variational autoencoder different from a plain autoencoder?",
+    "choices": [
+      "The encoder outputs a distribution, typically a mean and a spread, and a sample is drawn before decoding. A penalty keeps that distribution near a simple prior.",
+      "The VAE trains a discriminator to reject fakes, and the autoencoder does not use an encoder.",
+      "The VAE has no decoder. It only clusters with k-means.",
+      "They are the same algorithm. The word variational only changes the learning rate."
+    ],
+    "answer": 0,
+    "explanations": [
+      "That distribution, the sample, and the pull toward a prior are the variational piece. They let you draw new latent codes and decode them. A plain autoencoder encodes one point and reconstructs it.",
+      "A discriminator is the GAN's second model. A plain autoencoder does use an encoder. This option swaps the methods.",
+      "A VAE has a decoder. That is how a latent sample becomes an output. k-means is not the training loop.",
+      "The name marks a real change in the objective and the latent variable. It is not a learning-rate alias."
+    ]
+  },
+  {
+    "id": "deep-30",
+    "module": "deep",
+    "difficulty": "gold",
+    "tags": [
+      "generative",
+      "llm"
+    ],
+    "stem": "Which pairing of method and training signal is correct?",
+    "choices": [
+      "Diffusion predicts a corruption the trainer added. A GAN fools a discriminator. A language model predicts the next token. A VAE reconstructs through a random latent code.",
+      "Diffusion fools a discriminator. A GAN predicts added noise. A language model minimizes k-means inertia. A VAE predicts the next token.",
+      "All four methods share one loss: squared error on class labels.",
+      "A language model reconstructs an image from a noise schedule, and diffusion predicts the next word."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Each method's signal matches its story: known noise for diffusion, a real-versus-fake game for a GAN, next-token cross-entropy for a language model, and a sampled latent plus reconstruction for a VAE.",
+      "This swaps diffusion with the GAN and hands the language-model job to the wrong methods.",
+      "Squared error on class labels is not the shared objective. Several of these methods do not even use class labels.",
+      "This swaps the language model and the diffusion model. Word prediction is not a noise schedule."
+    ]
+  },
+  {
+    "id": "deep-31",
+    "module": "deep",
+    "difficulty": "bronze",
+    "tags": [
+      "cnn"
+    ],
+    "stem": "A 32×32 image, a 3×3 convolution, stride 1, padding 0. What is one side of the output?",
+    "choices": [
+      "30",
+      "32",
+      "29",
+      "16"
+    ],
+    "answer": 0,
+    "explanations": [
+      "(32 + 0 − 3) / 1 + 1 = 30. The kernel loses one pixel on each end of the side.",
+      "32 would be the padded, same-size result. Padding is 0 here.",
+      "29 forgets the + 1 in the position count. The number of windows is 30, not 29.",
+      "16 would be a stride-2 halving. The stride is 1."
+    ]
+  },
+  {
+    "id": "deep-32",
+    "module": "deep",
+    "difficulty": "silver",
+    "tags": [
+      "mlp",
+      "activations"
+    ],
+    "stem": "Input x = [1, −2]. Hidden unit A is ReLU(x1 + x2). Hidden unit B is ReLU(x1 − x2). The output is hA − hB. What is the output?",
+    "choices": [
+      "−3",
+      "3",
+      "0",
+      "−1"
+    ],
+    "answer": 0,
+    "explanations": [
+      "hA = ReLU(1 + (−2)) = ReLU(−1) = 0. hB = ReLU(1 − (−2)) = ReLU(3) = 3. Output = 0 − 3 = −3.",
+      "3 is hB, not hA − hB. The minus sign in the output formula flips it.",
+      "0 would be right if both hidden units were off or equal. They are not equal.",
+      "−1 is the pre-ReLU sum of the first unit. ReLU replaces it with 0, and the output still subtracts hB."
+    ]
+  }
+]

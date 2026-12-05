@@ -1,0 +1,621 @@
+[
+  {
+    "id": "uns-01",
+    "module": "unsupervised",
+    "difficulty": "bronze",
+    "tags": [
+      "kmeans"
+    ],
+    "stem": "Points are (0, 0), (0, 2), (10, 0), and (10, 2). Centroids start at C0 = (0, 0) and C1 = (10, 0). After one assign-and-update step, where are the centroids?",
+    "choices": [
+      "C0 = (0, 1) and C1 = (10, 1)",
+      "C0 = (0, 0) and C1 = (10, 0)",
+      "C0 = (5, 1) and C1 = (5, 1)",
+      "C0 = (0, 2) and C1 = (10, 2)"
+    ],
+    "answer": 0,
+    "explanations": [
+      "(0, 0) and (0, 2) are closer to C0. (10, 0) and (10, 2) are closer to C1. The mean of the first pair is (0, 1). The mean of the second pair is (10, 1).",
+      "Those are the old centroids. The points at height 2 pull each mean up by 1.",
+      "That would mix all four points into both centroids. Each centroid averages only its own assigned points.",
+      "(0, 2) is a data point, not the mean of (0, 0) and (0, 2). The mean's y-coordinate is 1."
+    ]
+  },
+  {
+    "id": "uns-02",
+    "module": "unsupervised",
+    "difficulty": "silver",
+    "tags": [
+      "kmeans"
+    ],
+    "stem": "Same points and the same first update, so the centroids are now (0, 1) and (10, 1). What happens on the next assign-and-update step?",
+    "choices": [
+      "Assignments stay the same, and the centroids stay (0, 1) and (10, 1).",
+      "Every point switches cluster.",
+      "All four points join C0, and C1 is left empty.",
+      "The centroids jump to (0, 0) and (10, 2)."
+    ],
+    "answer": 0,
+    "explanations": [
+      "(0, 0) and (0, 2) are each 1 unit from (0, 1) and about 10 units from (10, 1). The right-hand points mirror that. Means of the same groups are the same centroids, so this is a fixed point.",
+      "Nothing is closer to the far centroid. The clusters are already the left pair and the right pair.",
+      "The right-hand points are 1 unit from C1 and far from C0. They do not join C0.",
+      "Those coordinates are data points, not the averages of the assigned pairs."
+    ]
+  },
+  {
+    "id": "uns-03",
+    "module": "unsupervised",
+    "difficulty": "bronze",
+    "tags": [
+      "kmeans"
+    ],
+    "stem": "A point is exactly equally far from C0 and C1. The rule in this course is: ties join the lower index. Which centroid gets the point?",
+    "choices": [
+      "C0",
+      "C1",
+      "Both, with weight 1/2",
+      "Neither. The point is dropped."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The distances tie, and the stated rule picks the smaller index, which is 0.",
+      "C1 would win a rule that preferred the higher index. This course uses the lower index.",
+      "The assign step picks one centroid. It does not split the point in half.",
+      "A tie is still a nearest-centroid case. The point is assigned, not deleted."
+    ]
+  },
+  {
+    "id": "uns-04",
+    "module": "unsupervised",
+    "difficulty": "silver",
+    "tags": [
+      "kmeans"
+    ],
+    "stem": "Points (0, 0), (1, 0), (8, 1), and (9, 0) start with centroids C0 = (0, 0) and C1 = (8, 0). After one update, what is C0?",
+    "choices": [
+      "(0.5, 0)",
+      "(0, 0)",
+      "(4.5, 0.25)",
+      "(8.5, 0.5)"
+    ],
+    "answer": 0,
+    "explanations": [
+      "(0, 0) and (1, 0) are near C0. (8, 1) is 1 unit from C1 and much farther from C0. (9, 0) is next to C1. C0 averages (0, 0) and (1, 0), which is (0.5, 0).",
+      "(0, 0) is the old centroid. The assigned point (1, 0) pulls the mean to x = 0.5.",
+      "(4.5, 0.25) is the mean of all four points. C0 does not average points that were assigned to C1.",
+      "(8.5, 0.5) is the new C1, the mean of (8, 1) and (9, 0), not the new C0."
+    ]
+  },
+  {
+    "id": "uns-05",
+    "module": "unsupervised",
+    "difficulty": "gold",
+    "tags": [
+      "kmeans"
+    ],
+    "stem": "A centroid is assigned no points on this pass. Which update matches the rule used in this course?",
+    "choices": [
+      "Leave that centroid where it was.",
+      "Move it to the origin.",
+      "Delete k so the algorithm uses k − 1 forever, silently.",
+      "Place it on top of the other centroid."
+    ],
+    "answer": 0,
+    "explanations": [
+      "An empty group has no mean. The course rule keeps the previous centroid instead of inventing a new location.",
+      "The origin is an arbitrary point. Nothing in the assign step says to go there.",
+      "Changing k without saying so would make the procedure a different algorithm. The rule here keeps k and keeps the centroid.",
+      "Stacking it on another centroid duplicates a center and does not follow from an empty average."
+    ]
+  },
+  {
+    "id": "uns-06",
+    "module": "unsupervised",
+    "difficulty": "bronze",
+    "tags": [
+      "kmeans"
+    ],
+    "stem": "What are the two steps that k-means repeats?",
+    "choices": [
+      "Assign each point to the nearest centroid, then move each centroid to the mean of its points.",
+      "Add a label to each point, then fit a line.",
+      "Sort the points by x, then cut the list into k equal lengths.",
+      "Compute a gradient and step every point toward the origin."
+    ],
+    "answer": 0,
+    "explanations": [
+      "That alternation is the whole algorithm: nearest-centroid assignment, then the mean update. Repeat until assignments settle or you hit a limit.",
+      "Adding labels and fitting a line is supervised regression. k-means does not receive labels.",
+      "Equal-length cuts of a sorted list are a different, one-dimensional hack. k-means uses distance to centers in the feature space.",
+      "Gradient steps on the points are not the update. The points stay put. The centroids move to means."
+    ]
+  },
+  {
+    "id": "uns-07",
+    "module": "unsupervised",
+    "difficulty": "silver",
+    "tags": [
+      "kmeans"
+    ],
+    "stem": "Two spirals are wrapped around each other. You run k-means with k = 2 from a reasonable start. What should you expect?",
+    "choices": [
+      "Two round-ish blobs cut by a boundary near the middles, not the two spirals recovered as curves.",
+      "A perfect recovery of each spiral, because k matches the number of arms.",
+      "A refusal to run, because k-means only accepts labeled data.",
+      "The same clusters you would get from a decision tree on the class labels."
+    ],
+    "answer": 0,
+    "explanations": [
+      "k-means represents a cluster by a single center and ordinary distance. A spiral is not a blob around a center. Matching k to the number of arms does not give the algorithm a way to follow a curve.",
+      "The objective cannot prefer a curved assignment over a nearer center. Recovery is not guaranteed by setting k = 2.",
+      "k-means is unsupervised. It runs without labels. That is not why it misses the spirals.",
+      "A decision tree on labels would be supervised and could cut the plane differently. k-means never sees those labels."
+    ]
+  },
+  {
+    "id": "uns-08",
+    "module": "unsupervised",
+    "difficulty": "gold",
+    "tags": [
+      "kmeans"
+    ],
+    "stem": "You run k-means twice on the same points with the same k and get two different final groupings. What is a sound conclusion?",
+    "choices": [
+      "The result depends on the starting centroids. Different starts can end at different stable groupings.",
+      "The implementation must be wrong, because k-means has only one possible finish.",
+      "k was different, even though the runs used the same k.",
+      "The points were labeled differently in the two runs."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Assignment and averaging is a local procedure. The start decides which basin you fall into. Two starts can both be stable and still disagree.",
+      "There can be several stable partitions. Uniqueness is not part of the algorithm.",
+      "The stem says k is the same. The start, not k, is the thing that changed.",
+      "k-means does not use labels. A different grouping is not evidence that labels were swapped."
+    ]
+  },
+  {
+    "id": "uns-09",
+    "module": "unsupervised",
+    "difficulty": "bronze",
+    "tags": [
+      "pca"
+    ],
+    "stem": "The points (0, 0), (2, 0), and (4, 0) are the whole dataset. Which direction is the first principal component?",
+    "choices": [
+      "Along the x-axis.",
+      "Along the y-axis.",
+      "Along the line y = x, because every PCA direction is diagonal.",
+      "There is no first component, because there are no labels."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Every point has y = 0, so all of the variance is in x. The first component is the direction of greatest variance, the x-axis.",
+      "The y-coordinate never changes. Projecting onto y maps every point to 0 and keeps no variance.",
+      "PCA is not required to sit on a diagonal. It follows the spread, which here is horizontal.",
+      "PCA does not use labels. These unlabeled points still have a direction of spread."
+    ]
+  },
+  {
+    "id": "uns-10",
+    "module": "unsupervised",
+    "difficulty": "silver",
+    "tags": [
+      "pca"
+    ],
+    "stem": "What does the first principal component optimize?",
+    "choices": [
+      "It is the direction that keeps the most variance, equivalently the best one-dimensional reconstruction in squared error.",
+      "It is the direction that best separates the class labels.",
+      "It is the average of the class centroids.",
+      "It is the feature with the smallest range."
+    ],
+    "answer": 0,
+    "explanations": [
+      "PCA's first direction is defined by variance, which matches least-squares reconstruction of the points. Labels are not in the objective.",
+      "Class separation is a supervised goal. A direction with little variance can be the one that separates classes, and PCA can throw it away.",
+      "Centroids of classes require labels. PCA does not compute them.",
+      "The smallest range is the direction PCA is least interested in. The first component wants the largest spread."
+    ]
+  },
+  {
+    "id": "uns-11",
+    "module": "unsupervised",
+    "difficulty": "gold",
+    "tags": [
+      "pca"
+    ],
+    "stem": "Beetle species differ by a tiny notch. Overall size varies a lot and is not the species. You keep only the first principal component. What is a real risk?",
+    "choices": [
+      "The component may be size, and the notch that marks the species may be discarded.",
+      "PCA will align with the notch, because species is the important fact.",
+      "The first component is required to be a class label.",
+      "Keeping one component always raises classification accuracy."
+    ],
+    "answer": 0,
+    "explanations": [
+      "PCA keeps spread, and size is the spread. It never looks at the species label, so a small notch can be among the directions you drop.",
+      "Importance to a human label does not enter the variance calculation. A small notch is a small variance.",
+      "Components are directions in feature space, not class names.",
+      "Dropping a discriminative direction can lower accuracy. Nothing about PCA guarantees a gain on a classifier."
+    ]
+  },
+  {
+    "id": "uns-12",
+    "module": "unsupervised",
+    "difficulty": "silver",
+    "tags": [
+      "pca"
+    ],
+    "stem": "You multiply the first principal component by −1. What changes about the line it describes?",
+    "choices": [
+      "Nothing about the line. The sign of a component can flip.",
+      "The variance along that line changes sign and becomes negative.",
+      "The component becomes the last component.",
+      "The data's dimension increases by 1."
+    ],
+    "answer": 0,
+    "explanations": [
+      "A direction and its opposite are the same line. The scores flip sign with the vector, and the reconstruction does not care.",
+      "Variance is an average of squares. It is not negative, and flipping the arrow does not change it.",
+      "Order of components is by variance, not by the sign you picked for the arrow.",
+      "Multiplying a vector by −1 does not add a coordinate."
+    ]
+  },
+  {
+    "id": "uns-13",
+    "module": "unsupervised",
+    "difficulty": "bronze",
+    "tags": [
+      "evaluation"
+    ],
+    "stem": "Inertia is the sum of squared distances from points to their assigned centroids. What happens to inertia as k increases, in general?",
+    "choices": [
+      "It falls, and it is 0 when k equals the number of points and each point is its own centroid.",
+      "It always rises, because more centroids add distance.",
+      "It stays constant, because the points did not move.",
+      "It becomes negative once k is larger than 2."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Each new centroid can only reduce, or leave unchanged, the best sum of squared distances. At k = n, every distance can be 0.",
+      "More centers give points a chance to sit closer, so the sum of squares does not rise as a rule.",
+      "The points stay put, but the centroids they are measured against change. The sum can fall.",
+      "A sum of squares is at least 0. k does not make it negative."
+    ]
+  },
+  {
+    "id": "uns-14",
+    "module": "unsupervised",
+    "difficulty": "gold",
+    "tags": [
+      "evaluation"
+    ],
+    "stem": "Someone picks k by choosing the value with the smallest inertia. What k do they get, and why is that a bad rule by itself?",
+    "choices": [
+      "k = n, with inertia 0. That clustering has not summarized anything.",
+      "k = 1, because one centroid minimizes every sum of squares.",
+      "k = 2, because inertia is defined only for pairs.",
+      "The k that matches the number of class labels, even when there are no labels."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Inertia hits 0 when every point is a cluster. The minimum is therefore the trivial clustering. You wanted a summary, and this rule refuses to summarize.",
+      "k = 1 has the largest inertia, not the smallest. One center has to sit far from some points.",
+      "Inertia is defined for any k from 1 to n. It is not a pairwise-only formula.",
+      "The inertia rule never reads labels. If there are no labels, it cannot match their count."
+    ]
+  },
+  {
+    "id": "uns-15",
+    "module": "unsupervised",
+    "difficulty": "silver",
+    "tags": [
+      "evaluation"
+    ],
+    "stem": "A point's silhouette is negative. What does that mean?",
+    "choices": [
+      "The point is closer to some other cluster than to its own.",
+      "The point is a perfect match to its own cluster.",
+      "The clustering has inertia 0.",
+      "The point has no features."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Silhouette compares average distance to the point's own cluster with average distance to the next-best cluster. Negative means the other cluster is nearer. The assignment is suspicious.",
+      "A strong match to its own cluster is a silhouette near 1, the positive end.",
+      "Inertia 0 is a different summary, about squared distances to centroids. One negative silhouette does not say the whole inertia is 0.",
+      "A silhouette is computed from distances, so the point has features. A negative score is about which cluster is nearer."
+    ]
+  },
+  {
+    "id": "uns-16",
+    "module": "unsupervised",
+    "difficulty": "bronze",
+    "tags": [
+      "evaluation"
+    ],
+    "stem": "You have no labels. Which score is not defined?",
+    "choices": [
+      "Classification accuracy of the k-means output.",
+      "Inertia.",
+      "A silhouette for each point.",
+      "The distance from a point to its centroid."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Accuracy compares predictions to true classes. Without classes, there is nothing to compare. k-means did not optimize accuracy.",
+      "Inertia uses only points and centroids. Labels are not required.",
+      "Silhouettes use distances among points and the cluster ids k-means just produced. They do not need ground-truth names.",
+      "That distance is the quantity inertia is built from. It is defined from the coordinates."
+    ]
+  },
+  {
+    "id": "uns-17",
+    "module": "unsupervised",
+    "difficulty": "gold",
+    "tags": [
+      "evaluation"
+    ],
+    "stem": "You later find species labels and compute how often k-means clusters match them. How should you describe that number?",
+    "choices": [
+      "An external check that uses labels. k-means itself did not train on those labels.",
+      "The training loss of k-means.",
+      "The population variance of the centroids.",
+      "Proof that the first principal component separates the species."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Bringing labels in after the fact can be a useful score, and it must be described as external. The algorithm never saw the species names while it moved centroids.",
+      "The training objective was inertia, distances to centroids, not agreement with a species field.",
+      "Agreement with labels is not a variance of the centroid coordinates.",
+      "A cluster-label score says nothing by itself about which PCA direction separates species. PCA was not even the algorithm in the stem."
+    ]
+  },
+  {
+    "id": "uns-18",
+    "module": "unsupervised",
+    "difficulty": "silver",
+    "tags": [
+      "kmeans",
+      "pca"
+    ],
+    "stem": "Which method uses class labels as part of fitting?",
+    "choices": [
+      "Neither k-means nor PCA.",
+      "k-means only.",
+      "PCA only.",
+      "Both. Otherwise the outputs would be random."
+    ],
+    "answer": 0,
+    "explanations": [
+      "k-means sees points and a chosen k. PCA sees points and looks for variance. Labels are a supervised ingredient, and neither method needs them to run.",
+      "k-means would become a different algorithm if you handed it classes and asked it to separate them.",
+      "PCA will follow a large size direction even when the label lives on a small one. It does not read the label.",
+      "Both methods are deterministic given the data, k or the number of components, and any stated tie or sign rule. They are not random for lack of labels. Starts can vary for k-means, which is a different issue."
+    ]
+  },
+  {
+    "id": "uns-19",
+    "module": "unsupervised",
+    "difficulty": "bronze",
+    "tags": [
+      "pca"
+    ],
+    "stem": "You project the beetle data onto the first two principal components for a scatter plot. What did you keep?",
+    "choices": [
+      "The two directions with the most variance, and you discarded the rest of the spread.",
+      "The two features with the smallest measurement error, by name.",
+      "A clustering with k = 2.",
+      "The probability of each species."
+    ],
+    "answer": 0,
+    "explanations": [
+      "That is the PCA plot: coordinates along the first two variance directions. Information in the dropped directions is gone from the picture.",
+      "PCA does not rank columns by a named error. It ranks directions, which may mix the original features.",
+      "A scatter of components is not a k-means clustering. You have not assigned centroids.",
+      "No species probability was computed. PCA did not see species."
+    ]
+  },
+  {
+    "id": "uns-20",
+    "module": "unsupervised",
+    "difficulty": "gold",
+    "tags": [
+      "kmeans"
+    ],
+    "stem": "Features are height in millimeters, from about 1000 to 2000, and a notch score from 0 to 1. You run k-means with no rescaling. What dominates the distance?",
+    "choices": [
+      "Height. A gap of a few millimeters swamps a gap of 1 on the notch.",
+      "The notch, because it was designed by a biologist.",
+      "Neither. k-means normalizes every feature to mean 0 and variance 1 by definition.",
+      "Whichever feature appears first in the table."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Squared Euclidean distance treats a difference of 10 mm as 100 and a difference of 1 notch-unit as 1. Height decides the neighbors of each centroid unless you rescale.",
+      "Scientific importance does not change the arithmetic of the distance.",
+      "k-means as defined here does not rescale. Rescaling is a choice you make before you call it. Skipping it changes the result.",
+      "Column order does not weight a feature. The numeric scale does."
+    ]
+  },
+  {
+    "id": "uns-21",
+    "module": "unsupervised",
+    "difficulty": "silver",
+    "tags": [
+      "evaluation"
+    ],
+    "stem": "The inertia plot drops sharply from k = 1 to k = 3 and then barely drops through k = 10. What is the elbow idea telling you?",
+    "choices": [
+      "Extra clusters after 3 buy very little tightness, so 3 is a candidate worth a look.",
+      "k = 10 is best, because inertia is smallest there.",
+      "k = 1 is best, because the drop has not started.",
+      "The elbow proves the classes are exactly those three clusters."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The elbow is the bend where more k stops helping. It is a heuristic for a summary, not a proof. Here 3 is the candidate the picture suggests.",
+      "The smallest inertia in the plot is at k = 10, and it would be even smaller at k = n. That rule was already rejected.",
+      "k = 1 is where the drop starts, the high end of inertia, not the bend.",
+      "An elbow is not a theorem about ground-truth classes. You may not even have classes."
+    ]
+  },
+  {
+    "id": "uns-22",
+    "module": "unsupervised",
+    "difficulty": "bronze",
+    "tags": [
+      "kmeans"
+    ],
+    "stem": "After assignments, centroid C0 owns the points (2, 0) and (4, 2). What is the updated C0?",
+    "choices": [
+      "(3, 1)",
+      "(2, 0)",
+      "(4, 2)",
+      "(6, 2)"
+    ],
+    "answer": 0,
+    "explanations": [
+      "The mean x is (2+4)/2 = 3. The mean y is (0+2)/2 = 1. The updated centroid is (3, 1).",
+      "(2, 0) is one of the owned points, not the average of both.",
+      "(4, 2) is the other owned point, not the average.",
+      "(6, 2) adds the coordinates instead of averaging them."
+    ]
+  },
+  {
+    "id": "uns-23",
+    "module": "unsupervised",
+    "difficulty": "gold",
+    "tags": [
+      "pca"
+    ],
+    "stem": "A dataset is shifted by adding 5 to every x-coordinate and then PCA is run. Which statement is true?",
+    "choices": [
+      "The center moves, but the directions of spread stay the same, because every deviation from the mean is unchanged.",
+      "The first component rotates by 5 degrees.",
+      "Variance along x increases by 5.",
+      "PCA cannot run after a shift, because the mean must be the origin already."
+    ],
+    "answer": 0,
+    "explanations": [
+      "PCA looks at deviations from the mean. Adding 5 to x adds 5 to the mean x and leaves those deviations, and the variances, unchanged. The component directions do not care about the shift.",
+      "A shift is not a rotation. Degrees do not enter.",
+      "Variance uses deviations, which did not change. It does not increase by the added constant.",
+      "Implementations center the data as part of PCA. You do not have to pre-center by hand for the directions to be defined."
+    ]
+  },
+  {
+    "id": "uns-24",
+    "module": "unsupervised",
+    "difficulty": "silver",
+    "tags": [
+      "kmeans"
+    ],
+    "stem": "You want k clusters of customers, and you have no labels for what the clusters should be called. Which method matches the request?",
+    "choices": [
+      "k-means, then a human reads each cluster and writes a name if the grouping is useful.",
+      "A decision tree trained on the cluster names you do not have.",
+      "Logistic regression with k classes, using those missing names as y.",
+      "A test-set accuracy number, computed before any labels exist."
+    ],
+    "answer": 0,
+    "explanations": [
+      "k-means needs k and the feature rows, not names. Reading the groups afterward is how you decide whether the summary is worth keeping.",
+      "A tree needs labeled targets to train. The request says those names do not exist yet.",
+      "Logistic regression is supervised. It cannot use a y column you do not have.",
+      "Accuracy needs labels. It is the wrong report for this request."
+    ]
+  },
+  {
+    "id": "uns-25",
+    "module": "unsupervised",
+    "difficulty": "gold",
+    "tags": [
+      "evaluation",
+      "kmeans"
+    ],
+    "stem": "Inertia fell, and a silhouette chart looks healthy, but a domain expert says the clusters mix two kinds of customers you needed to keep apart. What is the right lesson?",
+    "choices": [
+      "Internal scores measure tightness and separation, not whether the groups match a purpose you never encoded.",
+      "A healthy silhouette proves the expert is mistaken.",
+      "Inertia falling means the labels were fit correctly.",
+      "You should raise k to n, where inertia is perfect and the expert must agree."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Tight, separated blobs can still cut across the distinction a person cares about. The scores did not know that distinction. Purpose has to be checked by someone who knows the customers.",
+      "The expert is looking at a criterion the silhouette never measured. A good silhouette is not a rebuttal.",
+      "Inertia does not use labels. A falling inertia is not label-fitting.",
+      "k = n is a perfect inertia and a useless summary. It does not force agreement with an expert's categories."
+    ]
+  },
+  {
+    "id": "uns-26",
+    "module": "unsupervised",
+    "difficulty": "bronze",
+    "tags": [
+      "pca"
+    ],
+    "stem": "Which input does PCA require that k-means also requires?",
+    "choices": [
+      "The feature vectors. Neither one requires class labels.",
+      "Class labels. Neither one requires feature vectors.",
+      "A learning rate and a number of epochs.",
+      "A validation set scored by accuracy."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Both methods take the table of features. k-means also needs k, and PCA needs how many components, but neither needs a class column.",
+      "Labels are the thing both methods do without. Features are the thing they cannot do without.",
+      "A learning rate and epochs are a gradient-training setup. These two algorithms are not that loop.",
+      "Accuracy on a validation set is a supervised report. It is not an input to either method."
+    ]
+  },
+  {
+    "id": "uns-27",
+    "module": "unsupervised",
+    "difficulty": "silver",
+    "tags": [
+      "kmeans"
+    ],
+    "stem": "Point P is assigned to C0. On the next pass the centroids have moved, and P is now closer to C1. What is P's assignment after that pass?",
+    "choices": [
+      "C1. Assignments are redone from scratch using the current centroids.",
+      "C0. A point may never switch after its first assignment.",
+      "Whichever centroid is closer to the origin.",
+      "Both, until inertia increases."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Every pass reassigns every point to the nearest current centroid. Loyalty to the old cluster is not part of the rule. If C1 is nearer now, P moves.",
+      "Switching is normal. It is how a bad start can still improve for a while.",
+      "Distance to the origin is not the assignment rule, unless the origin happens to be the nearer centroid.",
+      "A point is given one cluster per pass. Inertia is checked as a summary, not as a reason to duplicate an assignment."
+    ]
+  },
+  {
+    "id": "uns-28",
+    "module": "unsupervised",
+    "difficulty": "gold",
+    "tags": [
+      "pca",
+      "evaluation"
+    ],
+    "stem": "You reduce to two principal components, run k-means there, and the clusters look clean. A feature you dropped had almost no variance but encoded a fraud flag with values 0 and 1 on a tiny scale. What did the pipeline do to that flag?",
+    "choices": [
+      "PCA treated it as a low-variance direction and could drop it, so k-means never saw the flag.",
+      "PCA always keeps every 0/1 flag as the first component.",
+      "k-means reads features that PCA dropped, because clustering uses the original table.",
+      "Low variance makes a feature the most important component."
+    ],
+    "answer": 0,
+    "explanations": [
+      "A 0/1 flag with little variation contributes little variance. PCA ranks it last and a 2-component cut can remove it entirely. The later k-means only sees what survived.",
+      "The first component is the highest variance, not a preferred data type. A rare flag is easy to drop.",
+      "If you clustered in the PCA coordinates, the dropped coordinates are gone. k-means does not secretly reopen them.",
+      "Low variance is what pushes a direction to the end of the list, not the front."
+    ]
+  }
+]

@@ -1,0 +1,663 @@
+[
+  {
+    "id": "sup-01",
+    "module": "supervised",
+    "difficulty": "bronze",
+    "tags": [
+      "regression"
+    ],
+    "stem": "A transit app predicts minutes until the bus arrives, and separately predicts crowded or not crowded. Which statement is right?",
+    "choices": [
+      "Arrival time is regression. Crowding is classification.",
+      "Both are regression, because both are about a bus.",
+      "Both are classification, because both are predictions.",
+      "Arrival time is classification, because minutes are stored as digits."
+    ],
+    "answer": 0,
+    "explanations": [
+      "A numeric quantity is a regression target. A category, even one stored as yes or no, is classification.",
+      "The subject matter does not decide the target type. The kind of answer does.",
+      "Prediction is the shared word. It does not make every target a class label.",
+      "Storing a number as digits does not turn a continuous target into a category. The output is still an amount of time."
+    ]
+  },
+  {
+    "id": "sup-02",
+    "module": "supervised",
+    "difficulty": "bronze",
+    "tags": [
+      "regression",
+      "loss"
+    ],
+    "stem": "A line predicts ŷ = 2x for x = 1, 2, 3. The actual values are 2, 3, and 7. What is the sum of squared residuals (actual minus predicted)?",
+    "choices": [
+      "2",
+      "5",
+      "1",
+      "0"
+    ],
+    "answer": 0,
+    "explanations": [
+      "Predictions are 2, 4, and 6. Residuals are 0, −1, and 1. Squared residuals are 0, 1, and 1, and they sum to 2.",
+      "5 is the sum of the absolute residuals if someone uses 0+1+2 or adds the actuals wrong. The squared residuals here sum to 2, not 5.",
+      "1 is a single squared residual. There are two nonzero ones.",
+      "The predictions are not exact on the last two points, so the sum is not 0."
+    ]
+  },
+  {
+    "id": "sup-03",
+    "module": "supervised",
+    "difficulty": "silver",
+    "tags": [
+      "loss"
+    ],
+    "stem": "Predictor P misses by 0, 0, and 6. Predictor Q misses by 2, 2, and 2. Why can squared error prefer Q while absolute error calls them equal?",
+    "choices": [
+      "Both absolute sums are 6, but 6² is 36 and three copies of 2² add to 12.",
+      "Squared error ignores the size of an error, so the 6 does not matter.",
+      "Absolute error squares the errors too, just more slowly.",
+      "Q has a larger absolute sum, so any switch of metric still prefers P."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Absolute totals match at 6. Squared totals are 36 versus 12. The single large miss dominates the square and makes P look worse.",
+      "Squaring increases the influence of the large miss. It does not ignore size.",
+      "Absolute error uses the absolute value, not a square. That is why the totals can tie while the squares do not.",
+      "The absolute sums are equal, not larger for Q. P is the one that looks worse after squaring."
+    ]
+  },
+  {
+    "id": "sup-04",
+    "module": "supervised",
+    "difficulty": "bronze",
+    "tags": [
+      "logistic"
+    ],
+    "stem": "The sigmoid of a score z is 1 / (1 + e^(−z)). What is the sigmoid of 0?",
+    "choices": [
+      "0.5",
+      "0",
+      "1",
+      "e"
+    ],
+    "answer": 0,
+    "explanations": [
+      "e^0 = 1, so the denominator is 1 + 1 = 2, and 1/2 = 0.5. A score of 0 is the even split.",
+      "0 would be the output of a step function on a negative number, not the sigmoid at 0.",
+      "1 is the limit as z goes to positive infinity, not the value at 0.",
+      "e is the base of the exponential inside the formula. It is not the output."
+    ]
+  },
+  {
+    "id": "sup-05",
+    "module": "supervised",
+    "difficulty": "silver",
+    "tags": [
+      "logistic"
+    ],
+    "stem": "A logistic model predicts class 1 when the sigmoid output is at least 0.5. For which linear scores z does it predict class 1?",
+    "choices": [
+      "z ≥ 0",
+      "z > 1 only",
+      "z ≤ 0",
+      "Only when z is exactly 0.5"
+    ],
+    "answer": 0,
+    "explanations": [
+      "The sigmoid is at least 0.5 exactly when z is at least 0. The probability bends, but the yes/no cut is still the line z = 0.",
+      "z above 1 makes the probability higher than at z = 0, but the usual 0.5 rule already flips at z = 0.",
+      "z ≤ 0 is the region where the probability is at most 0.5, so the predicted class is 0, not 1, except exactly at the boundary if you include equality on the other side. The stated rule predicts class 1 for z ≥ 0.",
+      "0.5 is a probability, not a value of z. z is the input to the sigmoid."
+    ]
+  },
+  {
+    "id": "sup-06",
+    "module": "supervised",
+    "difficulty": "gold",
+    "tags": [
+      "logistic"
+    ],
+    "stem": "Why use a sigmoid on a linear score instead of treating the raw score as a probability?",
+    "choices": [
+      "A linear score can be any real number. A probability has to stay between 0 and 1, and the sigmoid puts it there.",
+      "The sigmoid makes the decision boundary a circle.",
+      "The sigmoid sets the gradient to 0 for every weight, which speeds learning.",
+      "A raw score is already between 0 and 1 whenever the features are positive."
+    ],
+    "answer": 0,
+    "explanations": [
+      "2x + 3 can be 100 or −4. Those are not probabilities. The sigmoid squashes them into (0, 1) without changing the fact that the 0.5 contour is still a straight cut.",
+      "The 0.5 level set of a sigmoid of a linear score is the line where the linear score is 0. It is not a circle.",
+      "The sigmoid's slope is not always 0. Near 0 it is steepest. Far away it flattens, which can slow learning, not systematically speed it.",
+      "Positive features do not keep a weighted sum inside [0, 1]. Weights can be large."
+    ]
+  },
+  {
+    "id": "sup-07",
+    "module": "supervised",
+    "difficulty": "bronze",
+    "tags": [
+      "svm"
+    ],
+    "stem": "What is a support vector in a maximum-margin classifier?",
+    "choices": [
+      "A training point that sits on the margin of the widest separating cut.",
+      "Any point that was mislabeled in the test set.",
+      "The average of all the training points.",
+      "The learning-rate vector."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The margin is the empty band around the decision cut. The points that touch that band determine it. Those are the support vectors.",
+      "Test mistakes are an evaluation outcome. Support vectors are particular training points on the margin, including correctly classified ones.",
+      "The mean of the points is a centroid idea from clustering, not the definition of a support vector.",
+      "The learning rate is a scalar step size. It is not a training point."
+    ]
+  },
+  {
+    "id": "sup-08",
+    "module": "supervised",
+    "difficulty": "gold",
+    "tags": [
+      "svm"
+    ],
+    "stem": "A maximum-margin line is already fit. You move a correctly classified training point that is far from the margin, deeper into its own side. What happens to that widest line?",
+    "choices": [
+      "It stays the same. Only the points on the margin determine it.",
+      "It must tilt toward the point you moved.",
+      "The margin becomes zero because a point moved.",
+      "Every training point is a support vector, so every move changes the line."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Points strictly outside the margin are not support vectors. Moving one of them, while it stays on the correct side and off the margin, does not change the maximum-margin solution.",
+      "The line is braced by the support vectors. A far point is not one of the braces.",
+      "The margin is the gap between the supporting points. Moving a distant point does not close that gap.",
+      "Most correctly classified points are not on the margin. The name support vector is reserved for the ones that are."
+    ]
+  },
+  {
+    "id": "sup-09",
+    "module": "supervised",
+    "difficulty": "bronze",
+    "tags": [
+      "trees"
+    ],
+    "stem": "A node has 4 yes labels and 6 no labels. What is its Gini impurity, 1 − (p_yes² + p_no²)?",
+    "choices": [
+      "0.48",
+      "0",
+      "1",
+      "0.5"
+    ],
+    "answer": 0,
+    "explanations": [
+      "Shares are 0.4 and 0.6. Squares are 0.16 and 0.36, summing to 0.52. Gini is 1 − 0.52 = 0.48.",
+      "0 is a pure node. This node has both classes.",
+      "1 would mean the squared shares sum to 0, which they do not.",
+      "0.5 is the Gini of a perfectly balanced node, shares 0.5 and 0.5. Here the shares are 0.4 and 0.6, and the Gini is a bit lower."
+    ]
+  },
+  {
+    "id": "sup-10",
+    "module": "supervised",
+    "difficulty": "silver",
+    "tags": [
+      "trees"
+    ],
+    "stem": "A parent node has 6 yes and 6 no, so its Gini is 0.5. A split makes a pure left child of 4 yes, and a right child of 2 yes and 6 no. What is the weighted Gini of the children?",
+    "choices": [
+      "0.25",
+      "0.5",
+      "0",
+      "0.375"
+    ],
+    "answer": 0,
+    "explanations": [
+      "The left child has Gini 0 and weight 4/12. The right child has shares 0.25 and 0.75, Gini 1 − (0.0625 + 0.5625) = 0.375, and weight 8/12. Weighted value: 0 + (8/12)·0.375 = 0.25.",
+      "0.5 is the parent, before the split. The children are purer on average.",
+      "0 would require both children to be pure. The right child still mixes classes.",
+      "0.375 is the right child's Gini alone, not the size-weighted average with the pure left child."
+    ]
+  },
+  {
+    "id": "sup-11",
+    "module": "supervised",
+    "difficulty": "silver",
+    "tags": [
+      "trees"
+    ],
+    "stem": "Which node has entropy 0?",
+    "choices": [
+      "A node where every label is yes.",
+      "A node with an even split of yes and no.",
+      "A node with three equal classes.",
+      "An empty dataset, before any labels exist."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Entropy sums −p log p over classes. A single class has p = 1, and log 1 = 0, so the entropy is 0. The node is pure.",
+      "An even split of two classes has entropy 1 bit, the maximum for two classes, not 0.",
+      "Three equal classes have positive entropy, log2(3), which is more than 1 bit.",
+      "Entropy is defined from class shares. An empty node has no shares to plug in. Purity means one class, not no data."
+    ]
+  },
+  {
+    "id": "sup-12",
+    "module": "supervised",
+    "difficulty": "bronze",
+    "tags": [
+      "trees"
+    ],
+    "stem": "A recycling tree says: if the item is metal, recycle it; otherwise recycle it only if it is clean. A dirty metal can and a dirty plastic tray are cleaned and scanned again. Which decision changes?",
+    "choices": [
+      "Only the tray, from landfill to recycling.",
+      "Both items, from landfill to recycling.",
+      "Only the can, from landfill to recycling.",
+      "Neither, because cleaning does not change the metal test."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The can is metal, so it was already recycled, dirty or clean. The tray is not metal and was dirty, so it went to the landfill. Once clean, the otherwise-branch recycles it. Only the tray changes.",
+      "The can's branch never looks at dirt. Cleaning it does not change its path.",
+      "The can does not change. The tray does.",
+      "The metal test is unchanged, and that is why the can stays. The tray uses the other test, which does change."
+    ]
+  },
+  {
+    "id": "sup-13",
+    "module": "supervised",
+    "difficulty": "bronze",
+    "tags": [
+      "knn"
+    ],
+    "stem": "A new photo's 5 nearest labels, from closest to farthest, are fox, dog, dog, fox, fox. What does majority vote predict for k = 1, k = 3, and k = 5?",
+    "choices": [
+      "fox, dog, fox",
+      "fox, fox, fox",
+      "dog, dog, dog",
+      "fox, dog, dog"
+    ],
+    "answer": 0,
+    "explanations": [
+      "k = 1 uses only the nearest label, fox. k = 3 uses fox, dog, dog, so dog wins 2–1. k = 5 uses three foxes and two dogs, so fox wins.",
+      "The middle setting is not fox. Two of the three nearest labels are dog.",
+      "The nearest neighbor is fox, so k = 1 is not dog, and k = 5 has a fox majority.",
+      "k = 5 is a fox majority, not a dog majority. The last two labels are fox, fox."
+    ]
+  },
+  {
+    "id": "sup-14",
+    "module": "supervised",
+    "difficulty": "silver",
+    "tags": [
+      "knn"
+    ],
+    "stem": "Why can a feature measured in thousands drown a feature measured in single units inside k-nearest neighbors?",
+    "choices": [
+      "Euclidean distance adds squared differences, so a gap of 1000 dominates a gap of 2.",
+      "k-nearest neighbors ignores every feature except the first.",
+      "The algorithm divides distance by k, which erases small features.",
+      "Majority vote uses only categorical features."
+    ],
+    "answer": 0,
+    "explanations": [
+      "A difference of 1000 contributes 1,000,000 to the sum of squares. A difference of 2 contributes 4. The large-scale feature decides who the neighbors are unless you rescale.",
+      "Every feature in the distance is used. The problem is scale, not a rule that drops columns.",
+      "k changes how many neighbors vote. It is not a divisor that removes a feature's units.",
+      "The vote can be on class labels. The distance that chooses the voters still uses the numeric features, units and all."
+    ]
+  },
+  {
+    "id": "sup-15",
+    "module": "supervised",
+    "difficulty": "gold",
+    "tags": [
+      "knn"
+    ],
+    "stem": "k = 1 on a noisy training set gets every training point right and does worse than k = 9 on new points. What is the likely issue?",
+    "choices": [
+      "k = 1 memorizes individual noisy labels. A larger k averages nearby labels and can ignore a single bad neighbor.",
+      "k = 1 is high bias. It cannot fit the training set.",
+      "k = 9 always has higher training accuracy than k = 1.",
+      "Distance is undefined for k greater than 1."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The nearest neighbor of a training point is itself, so training accuracy is perfect even when labels are noisy. On a new point, that one neighbor may be an accident. Nine neighbors can outvote it.",
+      "Perfect training accuracy is the opposite of the usual high-bias picture. k = 1 is the flexible, high-variance end.",
+      "k = 1 typically fits the training set more tightly, not less. The warning sign is the gap on new points.",
+      "Distance does not depend on k. k is how many of the sorted distances you keep."
+    ]
+  },
+  {
+    "id": "sup-16",
+    "module": "supervised",
+    "difficulty": "bronze",
+    "tags": [
+      "ensembles"
+    ],
+    "stem": "What is the main idea of bagging?",
+    "choices": [
+      "Train several models on bootstrap samples and average them.",
+      "Train the next model only on the previous model's mistakes, in sequence.",
+      "Fit one tree using every feature at every split, once.",
+      "Drop features at random and keep a single model."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Bootstrap samples are draws with replacement. Averaging those models, classically trees, reduces variance. That package is bagging.",
+      "Training the next model on the previous errors is boosting, which is sequential.",
+      "One tree on all features is an ordinary tree, not a bagged ensemble.",
+      "Bagging keeps multiple models. A single model with dropped features is not the average."
+    ]
+  },
+  {
+    "id": "sup-17",
+    "module": "supervised",
+    "difficulty": "silver",
+    "tags": [
+      "ensembles"
+    ],
+    "stem": "How is a random forest different from plain bagging of trees?",
+    "choices": [
+      "Each split considers only a random subset of the features, so the trees differ more.",
+      "The forest uses no bootstrap samples.",
+      "The forest trains one tree.",
+      "The forest is sequential: each tree fits the residual of the previous tree."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Random forests add feature randomness on top of bootstrap samples. Limiting the features at each split decorrelates the trees, which helps the average.",
+      "The forest still bootstraps. The extra ingredient is the feature subset, not the removal of sampling.",
+      "A forest is many trees. One tree is not a forest.",
+      "Sequential residual fitting is gradient boosting. Forest trees are trained for the same original labels, in parallel."
+    ]
+  },
+  {
+    "id": "sup-18",
+    "module": "supervised",
+    "difficulty": "silver",
+    "tags": [
+      "ensembles"
+    ],
+    "stem": "Which description is boosting, not bagging?",
+    "choices": [
+      "Models are trained in sequence, and later ones focus on what earlier ones got wrong.",
+      "Models are trained in parallel on bootstrap samples and then averaged.",
+      "One model is trained on the full dataset and used alone.",
+      "Labels are removed and clusters are averaged."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The sequence and the focus on earlier errors are the boosting pattern. The hope is to reduce bias by correcting leftovers. It can also overfit if it runs too long.",
+      "Parallel bootstrap models are bagging.",
+      "A single full-data model is not an ensemble procedure of either kind.",
+      "Removing labels and clustering is unsupervised. Boosting uses labels."
+    ]
+  },
+  {
+    "id": "sup-19",
+    "module": "supervised",
+    "difficulty": "bronze",
+    "tags": [
+      "bias-variance"
+    ],
+    "stem": "Training accuracy is 99% and test accuracy is 62%. Which description fits?",
+    "choices": [
+      "High variance: the model fit the training set, including accidents that do not repeat.",
+      "High bias: the model is too stiff to fit the training set.",
+      "The test set must have been used for training.",
+      "This pattern means the learning rate was exactly 0."
+    ],
+    "answer": 0,
+    "explanations": [
+      "A large gap, with training error near zero and test error much higher, is the overfitting / high-variance pattern.",
+      "High bias usually shows up as high error on the training set too. Here the training set was fit very well.",
+      "If the test set had been used for training, you would expect the test number to look as good as the training number. The gap says the opposite.",
+      "A learning rate of 0 would not move the weights and would not produce 99% training accuracy from a typical start."
+    ]
+  },
+  {
+    "id": "sup-20",
+    "module": "supervised",
+    "difficulty": "silver",
+    "tags": [
+      "bias-variance"
+    ],
+    "stem": "A straight line is fit to data that clearly curves. Training error and test error are both high and similar. What is going on?",
+    "choices": [
+      "Underfitting. The line is too stiff, which is high bias.",
+      "Overfitting. The line memorized every point.",
+      "The test set leaked, because the errors match.",
+      "Boosting has already removed the bias."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The model class cannot represent the curve, so it misses on the data it trained on and on new data. Similar high errors are the high-bias pattern.",
+      "Memorization would drive training error down. Here training error stays high.",
+      "Matched errors do not show leakage. Leakage would make the test score optimistically good.",
+      "Nothing in the setup boosted anything. The line was simply too simple."
+    ]
+  },
+  {
+    "id": "sup-21",
+    "module": "supervised",
+    "difficulty": "bronze",
+    "tags": [
+      "validation"
+    ],
+    "stem": "Which split is the right place to report a final number, after you have already used another split to pick the tree depth?",
+    "choices": [
+      "A test set that was not used to fit the model or to pick the depth.",
+      "The training set, because it is the largest.",
+      "The same validation set you used to pick the depth, reported as if it were untouched.",
+      "Whichever split has the highest accuracy, chosen after you look."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The test set is the final exam. It stays shut while you fit and while you choose depth. Then you open it once.",
+      "Training accuracy is how well you memorized the practice problems. It is not the final report.",
+      "The validation set guided the choice, so its score is part of the choosing process. Calling it a test score overstates how new it is.",
+      "Picking the friendliest number after seeing all of them is exactly how an honest estimate gets inflated."
+    ]
+  },
+  {
+    "id": "sup-22",
+    "module": "supervised",
+    "difficulty": "gold",
+    "tags": [
+      "validation"
+    ],
+    "stem": "A team tries 100 settings and keeps the one with 90% validation accuracy. The validation rows were not used in the weight updates. What should the final report use?",
+    "choices": [
+      "A separate untouched test set, with the chosen setting frozen.",
+      "The 90% figure, called a test score, because the validation rows were not in the weight updates.",
+      "A new run that keeps tuning until the test set reaches 95%.",
+      "Accuracy on the validation rows after training on them too."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Validation was used to choose among 100 settings, so 90% is a selection score. The honest final number comes from data that did not participate in that choice.",
+      "Holding the rows out of the gradient updates is necessary and not sufficient. The act of picking the best of 100 still peeks at those rows.",
+      "Tuning on the test set spends it. The number stops being an exam.",
+      "Training on the validation rows and then scoring them measures memorization of those rows, not generalization."
+    ]
+  },
+  {
+    "id": "sup-23",
+    "module": "supervised",
+    "difficulty": "silver",
+    "tags": [
+      "validation"
+    ],
+    "stem": "In 5-fold cross-validation, how often is each example in a validation fold?",
+    "choices": [
+      "Exactly once.",
+      "Never. All five folds are training.",
+      "Five times.",
+      "Twice, because the split is stratified."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The data are split into five blocks. Each block takes one turn as the held-out fold. Every example is held out on exactly one of those turns and trained on during the other four.",
+      "Each fold is held out once. That is the point of the rotation.",
+      "An example is not validated on every fold. It is validated on one and trained on the rest.",
+      "Stratification keeps class proportions similar. It does not put an example in two validation folds."
+    ]
+  },
+  {
+    "id": "sup-24",
+    "module": "supervised",
+    "difficulty": "bronze",
+    "tags": [
+      "gradient"
+    ],
+    "stem": "A weight is 4. The gradient of the loss with respect to that weight is −2. The learning rate is 0.1. What is the weight after one gradient-descent step?",
+    "choices": [
+      "4.2",
+      "3.8",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanations": [
+      "The update is weight − learning rate × gradient = 4 − 0.1 × (−2) = 4 + 0.2 = 4.2. A negative slope means the loss falls as the weight grows, so the step increases the weight.",
+      "3.8 subtracts 0.2 even though the gradient is already negative. That double-counts the minus sign.",
+      "2 is the absolute value of the gradient, not the new weight.",
+      "4 would be the result of a learning rate of 0, or of forgetting to step."
+    ]
+  },
+  {
+    "id": "sup-25",
+    "module": "supervised",
+    "difficulty": "gold",
+    "tags": [
+      "gradient"
+    ],
+    "stem": "The loss goes down for several steps and then starts rising, with a large learning rate. What is a plausible cause?",
+    "choices": [
+      "The steps are leaping past the bottom of the bowl.",
+      "A large learning rate always sets every gradient to 0.",
+      "Gradient descent cannot increase the loss for any learning rate.",
+      "The loss rises only when the gradient is the zero vector."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The update moves opposite the slope, but a huge step can cross the valley and land higher on the other side. Shrinking the learning rate is the usual fix.",
+      "The learning rate scales the step. It does not rewrite the gradient to 0.",
+      "The guarantee needs a small enough step. A step that is too long can raise the loss. That is a standard failure.",
+      "A zero gradient means a critical point, where this update does not move. A rising loss here is from a step that is too long, not from a zero slope."
+    ]
+  },
+  {
+    "id": "sup-26",
+    "module": "supervised",
+    "difficulty": "bronze",
+    "tags": [
+      "metrics"
+    ],
+    "stem": "True positives 8, false positives 2, false negatives 4, true negatives 6. What is the precision?",
+    "choices": [
+      "0.8",
+      "0.7",
+      "2/3",
+      "0.5"
+    ],
+    "answer": 0,
+    "explanations": [
+      "Precision is true positives divided by everything you predicted positive: 8 / (8 + 2) = 0.8.",
+      "0.7 is the accuracy, (8 + 6) / 20, which counts true negatives too.",
+      "2/3 is the recall, 8 / (8 + 4), which uses the false negatives instead of the false positives.",
+      "0.5 is not any of these three ratios. The predicted-positive count is 10, not 16."
+    ]
+  },
+  {
+    "id": "sup-27",
+    "module": "supervised",
+    "difficulty": "silver",
+    "tags": [
+      "metrics"
+    ],
+    "stem": "Using true positives 8, false positives 2, false negatives 4, and true negatives 6, which statement is true?",
+    "choices": [
+      "Recall is 2/3, lower than precision, because more real positives were missed than false alarms were raised.",
+      "Recall equals precision, because both use the true positives.",
+      "Accuracy is 8/20, because true negatives do not count.",
+      "Precision is 8/12, using the false negatives in the denominator."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Recall is 8/(8+4) = 2/3. Precision is 8/10 = 0.8. There are 4 misses and only 2 false alarms, so recall is the weaker of the two.",
+      "They share the numerator and differ in the denominator. 8/12 is not 8/10.",
+      "Accuracy counts both kinds of correct answers: (8+6)/20 = 0.7. Dropping the true negatives is wrong.",
+      "8/12 is recall. Precision puts the false positives in the denominator."
+    ]
+  },
+  {
+    "id": "sup-28",
+    "module": "supervised",
+    "difficulty": "gold",
+    "tags": [
+      "metrics"
+    ],
+    "stem": "A fraud detector flags nothing. Fraud is 1% of transactions. Accuracy is about 99%. What is wrong with bragging about that accuracy?",
+    "choices": [
+      "The common class does almost all the work. Recall on fraud is 0.",
+      "99% is below chance, so the arithmetic is impossible.",
+      "Accuracy cannot be computed when recall is 0.",
+      "Flagging nothing maximizes recall."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Calling every transaction legitimate is correct on the 99% that are legitimate. It catches none of the fraud, so recall is 0. Accuracy hides that.",
+      "99% is far above a chance rule that would hit fraud 1% of the time if it guessed the rare class. The problem is not that 99 is impossibly low. The problem is that it is easy.",
+      "Accuracy is computable here. It is just the wrong headline.",
+      "Flagging nothing means every fraud case is a false negative. Recall is minimized, not maximized."
+    ]
+  },
+  {
+    "id": "sup-29",
+    "module": "supervised",
+    "difficulty": "silver",
+    "tags": [
+      "metrics"
+    ],
+    "stem": "You raise the score threshold so fewer transactions are flagged. Which change is the usual one?",
+    "choices": [
+      "Precision tends to rise and recall tends to fall.",
+      "Precision and recall both must rise.",
+      "Recall rises and precision falls, always, on every dataset.",
+      "Accuracy becomes exactly the threshold."
+    ],
+    "answer": 0,
+    "explanations": [
+      "A higher bar flags only the cases the model is more sure about, so the flags that remain are usually cleaner (higher precision) and some true cases are no longer flagged (lower recall).",
+      "Recall usually moves the other way. You are declining to flag some cases you used to catch.",
+      "The usual tradeoff is the reverse of this option. Recall does not rise when you flag fewer people.",
+      "The threshold is a cutoff on a score. Accuracy is a fraction of correct predictions. They are not the same number."
+    ]
+  },
+  {
+    "id": "sup-30",
+    "module": "supervised",
+    "difficulty": "gold",
+    "tags": [
+      "loss"
+    ],
+    "stem": "For one yes/no example the cross-entropy is −[y log p + (1 − y) log(1 − p)], with y the true label 0 or 1 and p the predicted probability of class 1. The true label is 1. Which prediction has the lower loss?",
+    "choices": [
+      "p = 0.9",
+      "p = 0.1",
+      "p = 0.5 and p = 0.9 have the same loss",
+      "p = 0, because log terms vanish"
+    ],
+    "answer": 0,
+    "explanations": [
+      "When y = 1 the formula reduces to −log p. −log(0.9) is smaller than −log(0.1), because 0.9 is closer to the true label. Lower loss is better, so 0.9 wins.",
+      "p = 0.1 puts only a little probability on the true class, so −log(0.1) is a larger loss.",
+      "−log(0.5) is about 0.69 and −log(0.9) is about 0.105. They are not equal.",
+      "log(0) is undefined and the loss shoots to infinity. Predicting 0 for a true 1 is the worst case, not a free one."
+    ]
+  }
+]
