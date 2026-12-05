@@ -202,7 +202,7 @@
           '<span><div class="brand-name">Prep Quest</div><div class="brand-sub">USA Junior AI Olympiad</div></span>' +
         "</button>" +
         '<div class="spacer"></div>' +
-        (opts.quit ? '<button class="ghost" data-action="home">Save & exit</button>' : "") +
+        (opts.quit ? '<button class="ghost" data-action="home">' + (opts.quitLabel || "Save & exit") + "</button>" : "") +
         '<button class="icon-btn" data-action="theme" aria-label="Toggle color theme">' + (state.settings.theme === "dark" ? "☀" : "☾") + "</button>" +
         '<button class="icon-btn" data-action="mute" aria-label="Toggle sound" aria-pressed="' + (state.settings.muted ? "true" : "false") + '">' + (state.settings.muted ? "🔇" : "🔊") + "</button>" +
         '<button class="icon-btn" data-action="help" aria-label="Keyboard help">?</button>' +
@@ -219,7 +219,8 @@
     var name = (live && live.screen) || "home";
     if (name === "home") renderHome();
     else if (name === "learn") renderLearn();
-    else if (name === "lesson") renderLesson();
+    else if (name === "play") renderPlay();
+    else if (name === "lesson") renderLearn();
     else if (name === "practice") renderPractice();
     else if (name === "quiz") renderQuiz();
     else if (name === "results") renderResults();
@@ -265,7 +266,7 @@
             (mock ? '<div class="banner"><div><strong>Mock in progress.</strong><div class="tiny">The clock is still running from when you started.</div></div><button class="primary" data-action="resume-mock">Resume</button></div>' : "") +
             (state.duel ? '<div class="banner"><div><strong>Duel in progress.</strong><div class="tiny">Same 10 questions, both players.</div></div><button class="primary" data-action="resume-duel">Resume duel</button></div>' : "") +
             '<section class="card"><h2>Modes</h2><div class="modes">' +
-              modeBtn("learn", "Learn", "Lesson, then a 5-question check") +
+              modeBtn("learn", "Quest", "Teach Rook one idea at a time") +
               modeBtn("practice", "Practice", "By module and difficulty, with explanations") +
               modeBtn("mock-intro", "Mock exam", "40 questions, 60:00, scored out of 300") +
               modeBtn("duel", "Head-to-head", "Same 10 questions, one laptop, race clock") +
@@ -367,15 +368,28 @@
       '<p class="tiny">Keys in a quiz: 1–4 answer, S skip, F flag, arrows move.</p></section>';
   }
 
+  function questCtx() {
+    return {
+      player: player(),
+      players: state.players,
+      bank: BANK,
+      save: save,
+      toast: toast,
+      ping: function (kind) { audio.unlock(); audio.play(kind, state.settings.muted); },
+      addXP: function (n) { player().xp += n; },
+      enterPlay: function () { go("play"); },
+      enterMap: function () { go("learn"); }
+    };
+  }
+
   function renderLearn() {
-    var cards = BANK.modules.map(function (m) {
-      var n = BANK.questions.filter(function (q) { return q.module === m.id; }).length;
-      var s = moduleStat(player(), m.id);
-      return '<button class="mode" data-action="open-module" data-id="' + m.id + '"><div class="kicker">' + n + " questions</div><strong>" +
-        esc(m.name) + "</strong><span>" + esc(m.blurb) + "</span><div class=\"tiny\">" + s.correct + "/" + s.answered + " correct so far</div></button>";
-    }).join("");
-    app.innerHTML = header() + '<main class="wrap lesson"><div class="hero"><h1>Learn</h1><p class="lede">Read the mechanism, then take a 5-question check. The goal is to see why a method works and what the output means.</p></div>' +
-      strategyCard() + '<div class="modes">' + cards + "</div></main>";
+    app.innerHTML = header() + '<main class="wrap" id="quest-root"></main>';
+    window.JAIO.quest.mountMap(document.getElementById("quest-root"), questCtx(), live && live.focus);
+  }
+
+  function renderPlay() {
+    app.innerHTML = header({ quit: true, quitLabel: "Map" }) + '<main class="wrap" id="quest-root"></main>';
+    window.JAIO.quest.mountPlay(document.getElementById("quest-root"), questCtx());
   }
 
   function renderLesson() {
@@ -1117,7 +1131,8 @@
     if (action === "export") { exportProgress(); return; }
     if (action === "import") { document.getElementById("import-file").click(); return; }
     if (action === "learn") { go("learn"); return; }
-    if (action === "open-module") { go("lesson", { moduleId: t.dataset.id }); return; }
+    if (action === "open-module") { go("learn", { focus: t.dataset.id }); return; }
+    if (action === "quest") { window.JAIO.quest.handle(t, questCtx()); return; }
     if (action === "practice") { go("practice", { filterModule: "all", filterDiff: "mixed", filterCount: 10 }); return; }
     if (action === "set-mod") { live.filterModule = t.dataset.id; renderPractice(); return; }
     if (action === "set-diff") { live.filterDiff = t.dataset.id; renderPractice(); return; }
@@ -1196,6 +1211,10 @@
     var k = e.key.toLowerCase();
     if (k === "?" ) { onClick({ target: document.querySelector('[data-action="help"]') || document.body }); return; }
     if (!live) return;
+    if ((live.screen === "play" || live.screen === "learn") && window.JAIO.quest.key(e, questCtx())) {
+      e.preventDefault();
+      return;
+    }
     if (live.screen === "handoff" && e.key === "Enter") { duelReady(); e.preventDefault(); return; }
     if (live.screen !== "quiz") return;
     if (k >= "1" && k <= "4") { choose(Number(k) - 1); e.preventDefault(); }

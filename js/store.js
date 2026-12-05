@@ -64,6 +64,10 @@
         pl.mockHistory = pl.mockHistory || [];
         pl.xp = pl.xp || 0;
         pl.duelWins = pl.duelWins || 0;
+        pl.quest = pl.quest || { lessons: {}, bosses: {}, parts: [] };
+        pl.quest.lessons = pl.quest.lessons || {};
+        pl.quest.bosses = pl.quest.bosses || {};
+        pl.quest.parts = pl.quest.parts || [];
       });
       return data;
     } catch (err) {

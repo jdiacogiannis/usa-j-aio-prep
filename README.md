@@ -38,7 +38,7 @@ Nothing to install. Do not run `npm install`. The pages are HTML, CSS, and plain
 
 ## What you can do
 
-- **Learn.** A short lesson, then a 5-question check with explanations.
+- **Quest.** Teach a drone named Rook one small idea at a time. You flip the switches, step the code, or drag the slider, then pass a short check. Skills unlock the next stretch of the map. A boss exam gates the next shore.
 - **Practice.** Filter by module and difficulty (bronze, silver, gold). Feedback is immediate.
 - **Mock exam.** 40 questions spread across the syllabus, a 60:00 clock, skip, and a flag for review later. The score is out of 300, with a breakdown by module.
 - **Head-to-head duel.** Both players answer the same 10 questions, either alternating turns or passing the laptop. A race clock breaks ties.
